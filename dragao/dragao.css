@@ -1,0 +1,115 @@
+:root{background:#0f0c0b;--nav:62px;--rail:120px}
+html{scroll-behavior:smooth}
+body{overflow-wrap:anywhere}
+header.nav{display:grid;grid-template-columns:1fr auto 1fr;max-width:none;height:var(--nav);background:#0a0707;border-color:#281d1a;padding:0 clamp(16px,3.5vw,70px);align-items:center}
+.nav a{display:inline-flex;align-items:center;gap:7px;min-height:44px;text-decoration:none;justify-self:start;color:#dbcac2;font-size:14px;letter-spacing:0}
+.nav a:last-child{justify-self:end}
+.nav a:hover{color:#fff}
+.nav svg{stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.nav h1{font:400 clamp(1.37rem,2vw,1.85rem)/1.15 Georgia,serif;letter-spacing:-.035em;margin:0;text-align:center;color:#f7e2d6}
+main{max-width:none;width:100%;padding:0}
+section.feature{display:block;margin:0;padding:0}
+#stage{min-width:0}
+#stage [hidden]{display:none!important}
+#stage .scene{width:100%;margin:0 auto;position:relative;isolation:isolate;min-height:0;height:clamp(310px,calc(100svh - var(--nav) - var(--rail)),1250px);border:0;border-radius:0;background:radial-gradient(ellipse at 26% 20%,#15232c,transparent 38%),radial-gradient(ellipse at 76% 68%,#4f1c09,transparent 42%),radial-gradient(ellipse at 22% 100%,#420600,transparent 33%),#090606}
+#stage.studio .scene{background:radial-gradient(ellipse at 49% 42%,#514c48,#181717 78%)}
+#stage:not(.rendering) .scene{max-height:112.5vw;background:#0a0202}
+#stage:not(.rendering) .scene::before{position:absolute;content:"";inset:-12%;background:linear-gradient(#080202bf,#0c04037a),url(./dragao.png) center/cover;filter:blur(60px);opacity:.64;z-index:-1}
+#stage .scene>img,#stage .still-fx,#stage .scene .still-jaw{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);height:100%;max-height:none;width:auto;max-width:none;object-fit:contain;border:0;border-radius:0;background:transparent;pointer-events:none}
+#stage .scene #still,#stage .scene #poster,#stage .scene .still-jaw{aspect-ratio:8/9;mask-image:linear-gradient(to right,transparent,#000 12% 88%,transparent)}
+#stage .scene #still,#stage .scene .still-jaw{opacity:0;transition:none}
+#stage .scene .still-jaw img{width:100%;height:100%;max-height:none;background:transparent}
+#stage .scene .still-jaw .slice{
+  position:absolute;left:8.3333333%;top:42.7777778%;width:47.5%;height:38.6419753%;
+  mask-image:linear-gradient(to right,transparent,#000 8% 91%,transparent),linear-gradient(to bottom,transparent,#000 10% 88%,transparent);
+  -webkit-mask-composite:source-in;mask-composite:intersect
+}
+#stage .scene #still-close{width:100%;height:100%;object-fit:contain;background:#080403}
+#stage .still-fx{mask-image:linear-gradient(to right,transparent,#000 7% 100%);aspect-ratio:16/9}
+#stage figcaption{display:flex;justify-content:center;align-items:center;margin:0;padding:16px 12px 14px;min-height:var(--rail);flex-direction:column;gap:12px;border-top:1px solid #3a2820;background:#100c0b}
+.rail,.rehearsal,#viewer-controls,.views,.materials{display:flex;align-items:center;justify-content:center}
+.rail,#viewer-controls{gap:18px}
+.rehearsal,.views,.materials{gap:5px}
+#stage .rail button{border:0;background:transparent;color:#d9c9c1;cursor:pointer;white-space:nowrap;font:500 .9rem/1.1 system-ui,sans-serif;letter-spacing:-.012em;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:9px;padding:0 12px;margin:0}
+#stage .rail button:hover{color:white;background:#2c211e}
+#stage .rail button[aria-pressed=true]{color:#fff5ef;background:#3a2b25}
+#stage .rail #jaw{min-width:124px}
+#stage .rail #breathe{font-weight:620;color:#2b0f05;background:linear-gradient(#ffcd99,#ffa35d);border:1px solid #ffd9ae;border-radius:28px;min-width:142px;min-height:47px;padding:0 16px;font-size:.94rem}
+#stage .rail #breathe:hover{filter:brightness(1.10)}
+#stage .rail #breathe:disabled{filter:saturate(.45) brightness(.76);cursor:progress}
+#stage .rail #breathe[aria-pressed=true]{background:#36170d;border-color:#e8975e;color:#ffbd8c}
+#stage .rail .materials::before,#stage .rail .views::before{content:"";display:block;height:24px;width:1px;background:#402e26;margin-inline-end:8px}
+#stage-status{font-size:.81rem;line-height:1.4;color:#b49e94;min-height:1.4em;text-align:center}
+#stage button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #fff2df;outline-offset:3px}
+#detalhes{margin:auto;padding:clamp(42px,6vw,100px) clamp(18px,4vw,64px);max-width:1440px}
+#detalhes h2{font:400 clamp(2rem,4.2vw,3.7rem)/1.12 Georgia,serif;letter-spacing:-.04em;margin:.36em 0 .25em}
+#detalhes p{max-width:59ch}
+.credit{color:#b59f98;font-size:.9rem;line-height:1.48}
+#detalhes>.detail-grid{margin-top:clamp(30px,4vw,64px)}
+#detalhes>.detail-grid a img{aspect-ratio:1.51;object-fit:cover}
+@media(max-width:970px){
+  :root{--nav:55px;--rail:162px}
+  .rail{flex-direction:column;gap:8px}
+  #stage .rail .views::before{display:none}
+  #stage figcaption{gap:9px;padding:12px}
+  #viewer-controls{gap:8px}
+  #stage .rail button{padding:0 11px}
+}
+@media(max-width:580px){
+  :root{--rail:220px}
+  #stage .scene{height:max(275px,min(124vw,calc(100svh - var(--nav) - var(--rail))))}
+  #stage.flat figcaption{min-height:160px}
+  #stage .scene #still,#stage .scene #poster,#stage .scene .still-jaw{mask-image:none}
+  .rail{width:100%;gap:5px}
+  #viewer-controls{flex-direction:column;gap:1px;width:100%;max-width:380px}
+  #stage .rail .materials::before{display:none}
+  .views{width:100%;gap:2px}
+  #stage .views button{flex:1 0 auto;padding:0 6px}
+  #stage-status{font-size:.775rem;max-width:36ch}
+  #stage .rail #jaw{min-width:118px}
+  #stage .rail #breathe{min-width:140px}
+  .nav a{font-size:13px}
+  #stage figcaption{padding-bottom:max(14px,env(safe-area-inset-bottom))}
+}
+@media(max-width:410px){
+  .nav a{width:44px;justify-content:flex-start}
+  .nav a:last-child{justify-content:flex-end}
+  .nav a span{display:none}
+  .nav svg{width:21px;height:21px}
+  #stage .views button{font-size:.84rem}
+}
+@media(max-width:340px){
+  #stage .rail button{padding:0 7px;font-size:.83rem}
+  #stage .rail #breathe{min-width:128px;font-size:.9rem}
+  #stage .views button{padding:0 5px;font-size:.81rem}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  #stage .scene img,#stage .scene #still{transition:none}
+}
+/* The three-quarter Cycles portrait has a native aspect of 8:9. Extend only
+   the outer fire light outside that aperture; the sculpt stays untouched. */
+#stage:not(.rendering) .scene{aspect-ratio:8/9;height:auto;max-height:clamp(300px,calc(100svh - var(--nav) - var(--rail)),1250px)}
+#stage:not(.rendering) .scene::before{opacity:.24}
+.aura{position:absolute;inset:0;pointer-events:none;z-index:-1}
+.rendering .aura{display:none}
+.aura::before,.aura::after{content:"";position:absolute;top:0;height:100%;aspect-ratio:8/9;background:url(./dragao.png) center/cover;filter:blur(21px);opacity:.52;transform:scaleX(-1)}
+.aura::before{right:50%;transform:translateX(-38%) scaleX(-1);mask-image:linear-gradient(to right,transparent,#000 7% 13%,transparent 29%)}
+.aura::after{left:50%;transform:translateX(38%) scaleX(-1);mask-image:linear-gradient(to left,transparent,#000 7% 13%,transparent 29%)}
+@media(max-width:580px){
+  #stage.flat .scene{max-height:max(265px,calc(100svh - var(--nav) - 161px))}
+}
+/* Separate the generated animation plates from the control rail. The eye
+   and portrait gates both match the native object-fit of their own image. */
+#stage .scene canvas.still-lids{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+#stage .views,#stage .rehearsal,#stage .rail,#viewer-controls{flex-wrap:wrap;max-width:100%}
+#stage .views button{white-space:nowrap}
+#detalhes>.detail-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:1310px){#detalhes>.detail-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:620px){#detalhes>.detail-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:580px){
+ #stage .rail .views button{padding:0 4px;font-size:clamp(.8rem,3.68vw,.9rem);letter-spacing:-.025em}
+}
+@media(max-width:340px){
+ #stage .rail .views button{padding:0 3px}
+}

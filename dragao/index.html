@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  
+  <title>Carvão e carmim | Estudos 3D</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="./dragao.css">
+</head>
+<body>
+<header class="nav">
+  <a href="../" aria-label="Voltar a Estudos 3D"><svg viewBox="0 0 24 24" aria-hidden="true" width="17" height="17"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span>Estudos</span></a>
+  <h1>Carvão e carmim</h1>
+  <a href="#detalhes" aria-label="Ver detalhes do dragão"><span>Detalhes</span><svg viewBox="0 0 24 24" aria-hidden="true" width="17" height="17"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
+</header>
+<main>
+  <section class="feature" aria-label="Cena do dragão">
+    <figure id="stage" data-cam="1.10,.82,1.23" data-target="0,.48,.006" data-eye=".0922,.60295,.20045" data-teeth=".043,.451,.285" data-throat=".007,.460,.232" data-throatcam=".036,-.114,.278">
+      <div class="scene">
+        <div class="aura" aria-hidden="true"></div>
+        <img id="poster" src="./dragao.png" alt="Busto carmim de dragão sob a luz do fogo" width="1440" height="1620">
+        <img id="still" data-src="./sopro.png" alt="Dragão de boca aberta, com luz de fogo entre os dentes" width="1440" height="1620" aria-hidden="true">
+        <div id="rendering" aria-label="Estudo 3D interativo do dragão" role="group"></div>
+        <img id="still-close" alt="" hidden>
+      </div>
+      <figcaption>
+        <div class="rail">
+        <div class="rehearsal" hidden>
+          <button type="button" id="breathe" aria-pressed="false">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" aria-hidden="true"><path d="M12.6 2.6c1.55 4.92-2.3 6.21-1.29 9.66-1.93-.55-2.48-2.41-2.44-3.91-2.55 2.26-4.21 4.6-4.21 7.04a7.34 7.34 0 0 0 14.68 0c0-4.93-3.24-9.76-6.74-12.79Z" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"/><path d="M13.5 14.23c0 1.76-2.88 2.86-2.88 4.41a1.92 1.92 0 1 0 3.84 0 8 8 0 0 0-.96-4.41Z" fill="currentColor"/></svg>
+            <span>Soltar fogo</span>
+          </button>
+          <button type="button" id="jaw" aria-pressed="false">Abrir boca</button>
+        </div>
+        <div id="viewer-controls" hidden>
+          <div class="views" role="group" aria-label="Câmeras">
+          <button type="button" data-look="home" aria-pressed="true">Retrato</button>
+          <button type="button" data-look="eye" aria-pressed="false">Olho</button>
+          <button type="button" data-look="teeth" aria-pressed="false">Presas</button>
+          <button type="button" data-look="throat" aria-pressed="false">Garganta</button>
+          <button type="button" data-look="scales" aria-pressed="false">Escamas</button>
+          </div>
+          <div class="materials" role="group" aria-label="Exibição">
+          <button type="button" id="mesh" aria-pressed="false">Malha</button>
+          <button type="button" id="neutral-light" aria-pressed="false">Luz neutra</button>
+          </div>
+        </div>
+        </div>
+        <span id="stage-status" role="status">Carregando a cena 3D…</span>
+      </figcaption>
+    </figure>
+  </section>
+  <section id="detalhes" aria-label="Detalhes e arquivos">
+    <div class="info">
+      <span class="kicker">Blender · Three.js · WebGL 2</span>
+      <h2>Por dentro da escultura</h2>
+      <p>No close do olho, acompanhe as pálpebras sobre a córnea. Em Garganta, veja a língua entre as duas arcadas. Solte fogo para iluminar as presas por dentro.</p>
+      <div class="buttons">
+        <a class="button" href="./dragao.png" download>Baixar render</a>
+        <a class="button" href="./dragao-1.bin" id="download-glb" hidden>Baixar GLB</a>
+      </div>
+      <p class="credit">Escultura-base: <a href="https://grab3d.com/models/creatures/dragon-head/">Grab3D (CC0)</a>. Estudo de anatomia, materiais e luz sobre o modelo original.</p>
+
+    </div>
+  <section class="detail-grid" aria-label="Closes do dragão">
+    <a href="./garganta.png"><figure><img loading="lazy" src="./garganta.png" alt="Garganta vista de frente, com a língua elevada e o palato ao fundo"><figcaption><strong>Língua e garganta</strong><span>Ver em tamanho completo</span></figcaption></figure></a>
+    <a href="./boca.png"><figure><img loading="lazy" src="./boca.png" alt="Close das duas arcadas, com coroas e bordas da gengiva visíveis"><figcaption><strong>Arcadas e gengiva</strong><span>Ver em tamanho completo</span></figcaption></figure></a>
+    <a href="./escamas.png"><figure><img loading="lazy" src="./escamas.png" alt="Escamas sobrepostas entre o olho e o focinho"><figcaption><strong>Escamas e sulcos</strong><span>Ver em tamanho completo</span></figcaption></figure></a>
+    <a href="./olho.png"><figure><img loading="lazy" src="./olho.png" alt="Close do olho âmbar, com íris, pupila e reflexo"><figcaption><strong>Íris e reflexo</strong><span>Ver em tamanho completo</span></figcaption></figure></a>
+  </section>
+  <details class="compare">
+    <summary>Comparar a primeira correção da arcada</summary>
+    <div class="detail-grid">
+      <figure><img loading="lazy" src="./boca-antes.png" width="1152" height="754" alt="Arcada anterior com as presas incorporadas à malha do rosto"><figcaption><strong>Antes</strong><span>Arcada incorporada ao rosto</span></figcaption></figure>
+      <figure><img loading="lazy" src="./boca-depois.png" width="1152" height="754" alt="Arcada refeita, com gengiva e coroas separadas"><figcaption><strong>Depois</strong><span>Gengiva e dentes separados</span></figcaption></figure>
+    </div>
+  </details>
+  </section>
+</main>
+<script src="./dragao.js" defer></script>
+</body>
+</html>
